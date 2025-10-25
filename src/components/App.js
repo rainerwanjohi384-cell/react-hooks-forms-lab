@@ -1,19 +1,26 @@
 import React, { useState } from "react";
-import ShoppingList from "./ShoppingList";
 import Header from "./Header";
-import itemData from "../data/items";
+import ShoppingList from "./ShoppingList";
+import ItemForm from "./ItemForm";
+import { v4 as uuid } from "uuid";
+import itemsData from "./data";
 
 function App() {
-  const [items, setItems] = useState(itemData);
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [items, setItems] = useState(itemsData);
+  const [darkMode, setDarkMode] = useState(false);
 
   function handleDarkModeClick() {
-    setIsDarkMode((isDarkMode) => !isDarkMode);
+    setDarkMode((prevMode) => !prevMode);
+  }
+
+  function handleAddItem(newItem) {
+    setItems([...items, newItem]);
   }
 
   return (
-    <div className={"App " + (isDarkMode ? "dark" : "light")}>
-      <Header isDarkMode={isDarkMode} onDarkModeClick={handleDarkModeClick} />
+    <div className={`App ${darkMode ? "dark" : "light"}`}>
+      <Header onDarkModeClick={handleDarkModeClick} />
+      <ItemForm onItemFormSubmit={handleAddItem} />
       <ShoppingList items={items} />
     </div>
   );
